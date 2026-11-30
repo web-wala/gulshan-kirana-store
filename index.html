@@ -131,13 +131,20 @@ footer b{color:#0C831F}
   <div class="admin-box">
     <button class="close-x" onclick="closeAdmin()">&times;</button>
     <h2>Admin Panel — <span class="storeName">Gulshan Kirana Store</span></h2>
-    <p class="sub">Demo admin — is demo mein koi password nahi hai. Yahan ki gayi har change turant dukaan (storefront) par dikhegi.</p>
+    <p class="sub">Yahan ki gayi har change turant dukaan (storefront) par dikhegi.</p>
+    <div id="adminLogin">
+      <div class="form-row"><input id="al-id" placeholder="Admin ID (apna number)" inputmode="numeric"><input id="al-pass" type="password" placeholder="Password (apna number)"><button class="abtn" onclick="adminLogin()">Login</button></div>
+      <p class="sub" id="al-err" style="color:#c00;display:none">Galat ID ya password — dobara try karo.</p>
+    </div>
+    <div id="adminMain" style="display:none">
     <div class="tabs">
       <button class="tab on" id="tab-products" onclick="openAdmin('products')">Products</button>
       <button class="tab" id="tab-orders" onclick="openAdmin('orders')">Orders</button>
       <button class="tab" id="tab-settings" onclick="openAdmin('settings')">Store Settings</button>
     </div>
     <div id="adminBody"></div>
+    <p class="sub"><a href="#" onclick="adminLogout();return false">Logout</a></p>
+    </div>
   </div>
 </div>
 
@@ -289,9 +296,35 @@ function placeOrder(){
 }
 
 /* ---------- admin ---------- */
+var ADMIN_ID = '7646000142';
+var ADMIN_PASS = '7646000142';
+function adminAuthed(){ return sessionStorage.getItem('gks-admin-auth') === '1'; }
+function showAdminMain(){
+  document.getElementById('adminLogin').style.display = 'none';
+  document.getElementById('adminMain').style.display = '';
+}
+function showAdminLogin(){
+  document.getElementById('adminLogin').style.display = '';
+  document.getElementById('adminMain').style.display = 'none';
+}
+function adminLogin(){
+  var id = (document.getElementById('al-id').value || '').trim();
+  var pw = document.getElementById('al-pass').value || '';
+  if(id === ADMIN_ID && pw === ADMIN_PASS){
+    sessionStorage.setItem('gks-admin-auth', '1');
+    document.getElementById('al-err').style.display = 'none';
+    showAdminMain();
+    openAdmin(adminTab);
+  } else {
+    document.getElementById('al-err').style.display = '';
+  }
+}
+function adminLogout(){ sessionStorage.removeItem('gks-admin-auth'); showAdminLogin(); }
 function openAdmin(tab){
   adminTab = tab || adminTab;
   document.getElementById('adminModal').classList.add('open');
+  if(!adminAuthed()){ showAdminLogin(); return; }
+  showAdminMain();
   ['products','orders','settings'].forEach(function(t){ document.getElementById('tab-' + t).classList.toggle('on', t === adminTab); });
   if(adminTab === 'products') renderAdminProducts();
   else if(adminTab === 'orders') renderAdminOrders();
