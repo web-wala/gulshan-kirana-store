@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gulshan Kirana Store — Online Grocery, Gaya</title>
+<meta name="description" content="Gulshan Kirana Store, Gaya — poora kirana samaan online order karein, 30 minute delivery. Atta, chawal, dal, tel, masale, doodh, sabzi, snacks aur bahut kuch.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#f4f6f4;color:#222}
+a{color:#0C831F}
+header{position:sticky;top:0;z-index:50;background:#0C831F;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.topbar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:800;letter-spacing:.3px;white-space:nowrap;cursor:pointer}
+.logo small{display:block;font-size:11px;font-weight:500;opacity:.85}
+.search{flex:1;min-width:180px;display:flex;background:#fff;border-radius:8px;overflow:hidden}
+.search input{flex:1;border:0;padding:10px 12px;font-size:15px;outline:none}
+.search span{background:#fff;padding:10px 6px 10px 12px;color:#666}
+.hbtn{background:#fff;color:#0C831F;border:0;border-radius:8px;padding:10px 14px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.hbtn.admin{background:#ffcf00;color:#333}
+.strip{background:#e8f5e9;color:#0C831F;text-align:center;padding:8px 12px;font-size:14px;font-weight:600}
+.strip b{color:#0C831F}
+.chips{position:sticky;top:58px;z-index:40;background:#fff;border-bottom:1px solid #ddd;padding:10px 16px;display:flex;gap:8px;overflow-x:auto}
+.chip{flex:0 0 auto;border:1px solid #0C831F;background:#fff;color:#0C831F;border-radius:20px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer}
+.chip.on{background:#0C831F;color:#fff}
+.wrap{max-width:1200px;margin:0 auto;padding:16px}
+.cat-title{font-size:20px;font-weight:800;margin:22px 0 12px;color:#111}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #e3e3e3;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;height:130px;object-fit:cover;background:#eee}
+.card .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:14px;line-height:1.3;min-height:36px}
+.variant{font-size:12px;color:#777}
+.price{font-size:17px;font-weight:800}
+.price s{font-size:13px;color:#999;font-weight:500;margin-left:6px}
+.off{font-size:12px;color:#0C831F;font-weight:700}
+.addbtn{margin-top:auto;background:#0C831F;color:#fff;border:0;border-radius:8px;padding:9px;font-weight:700;font-size:14px;cursor:pointer}
+.addbtn:disabled{background:#ccc;cursor:not-allowed}
+.stepper{margin-top:auto;display:flex;align-items:center;justify-content:space-between;background:#0C831F;border-radius:8px;color:#fff;font-weight:700}
+.stepper button{background:transparent;border:0;color:#fff;font-size:20px;width:38px;height:38px;cursor:pointer}
+.oos{color:#c62828;font-weight:700;font-size:13px}
+.contact{background:#fff;border:1px solid #e3e3e3;border-radius:12px;padding:18px;margin:28px 0 8px}
+.contact h2{font-size:18px;margin-bottom:8px}
+.contact p{font-size:14px;color:#444;line-height:1.7}
+footer{text-align:center;color:#777;font-size:13px;padding:18px 10px 90px}
+footer b{color:#0C831F}
+/* cart drawer */
+.drawer{position:fixed;top:0;right:-420px;width:400px;max-width:94vw;height:100%;background:#fff;z-index:100;box-shadow:-4px 0 16px rgba(0,0,0,.25);transition:right .25s;display:flex;flex-direction:column}
+.drawer.open{right:0}
+.drawer header{position:static;background:#0C831F;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.drawer header h2{font-size:18px}
+.drawer header button{background:transparent;border:0;color:#fff;font-size:22px;cursor:pointer}
+.citems{flex:1;overflow-y:auto;padding:12px 16px}
+.citem{display:flex;gap:10px;border-bottom:1px solid #eee;padding:10px 0;align-items:center}
+.citem img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+.citem .ci{flex:1}
+.citem .ci b{font-size:14px;display:block}
+.citem .ci span{font-size:12px;color:#777}
+.cqty{display:flex;align-items:center;gap:8px}
+.cqty button{width:26px;height:26px;border-radius:6px;border:1px solid #0C831F;background:#fff;color:#0C831F;font-weight:700;cursor:pointer}
+.bill{padding:14px 16px;border-top:1px solid #ddd;font-size:14px}
+.bill .row{display:flex;justify-content:space-between;padding:3px 0}
+.bill .row.total{font-weight:800;font-size:16px;border-top:1px solid #ddd;margin-top:6px;padding-top:8px}
+.free-note{color:#0C831F;font-weight:600;font-size:13px;margin-top:4px}
+.wabtn{display:block;width:100%;background:#25D366;color:#fff;border:0;border-radius:10px;padding:13px;font-size:16px;font-weight:800;cursor:pointer;margin-top:10px}
+.wabtn:disabled{background:#ccc;cursor:not-allowed}
+.min-note{font-size:12px;color:#c62828;text-align:center;margin-top:6px}
+/* admin */
+.admin-modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:120;display:none;align-items:flex-start;justify-content:center;padding:20px}
+.admin-modal.open{display:flex}
+.admin-box{background:#fff;border-radius:14px;width:960px;max-width:96vw;max-height:92vh;overflow-y:auto;padding:20px}
+.admin-box h2{font-size:20px}
+.admin-box .sub{font-size:13px;color:#666;margin:4px 0 14px}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tab{border:1px solid #0C831F;background:#fff;color:#0C831F;border-radius:20px;padding:8px 16px;font-weight:700;cursor:pointer}
+.tab.on{background:#0C831F;color:#fff}
+.atable{width:100%;border-collapse:collapse;font-size:13px}
+.atable th,.atable td{border:1px solid #e3e3e3;padding:6px 8px;text-align:left}
+.atable th{background:#e8f5e9}
+.atable input,.atable select{width:100%;padding:5px;border:1px solid #ccc;border-radius:6px;font-size:13px}
+.abtn{background:#0C831F;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
+.abtn.red{background:#c62828}
+.abtn.grey{background:#777}
+.form-row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.form-row input,.form-row select{padding:9px;border:1px solid #ccc;border-radius:8px;font-size:14px;flex:1;min-width:130px}
+.order-card{border:1px solid #e3e3e3;border-radius:10px;padding:12px;margin-bottom:10px;font-size:14px}
+.order-card b{font-size:15px}
+.order-card ul{margin:6px 0 6px 18px}
+.set-row{display:flex;gap:10px;align-items:center;margin:10px 0;flex-wrap:wrap}
+.set-row label{flex:0 0 220px;font-weight:600;font-size:14px}
+.set-row input{flex:1;padding:9px;border:1px solid #ccc;border-radius:8px;min-width:160px}
+.close-x{float:right;background:#eee;border:0;border-radius:50%;width:32px;height:32px;font-size:18px;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:12px 20px;border-radius:10px;z-index:200;display:none;font-size:14px}
+.empty{padding:30px 10px;text-align:center;color:#777}
+@media(max-width:640px){.logo{font-size:18px}.chips{top:104px}.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span id="storeNameTop">Gulshan Kirana Store</span><small id="storeLocTop">Gaya, Bihar &bull; 30 minute delivery</small></div>
+    <div class="search"><span>&#128269;</span><input id="searchBox" type="text" placeholder="Atta, chawal, dal, tel, doodh... search karein" oninput="onSearch(this.value)"></div>
+    <button class="hbtn" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
+    <button class="hbtn admin" onclick="openAdmin('products')">Admin Panel</button>
+  </div>
+</header>
+<div class="strip">30 minute delivery &bull; FREE delivery ₹499 se upar &bull; Minimum order ₹149 &bull; <span id="stripPhone">WhatsApp: +91 76460 00142</span></div>
+<div class="chips" id="chips"></div>
+<div class="wrap" id="shop"></div>
+
+<div class="wrap">
+  <div class="contact">
+    <h2>Contact — <span class="storeName">Gulshan Kirana Store</span></h2>
+    <p><b>Address:</b> <span id="storeAddr">Gaya, Bihar</span><br>
+    <b>Phone / WhatsApp:</b> <a id="storePhoneLink" href="https://wa.me/917646000142">+91 76460 00142</a><br>
+    <b>Timings:</b> Subah 7:00 – Raat 9:00 (hafte ke 7 din)<br>
+    <b>Delivery:</b> 30 minute delivery, Gaya sheher mein. FREE delivery ₹499 se upar ke order par, usse kam par ₹25 delivery charge. Minimum order ₹149.</p>
+  </div>
+</div>
+<footer>Demo website by <b>Web Wala, Gaya</b> &bull; Gulshan Kirana Store — poora kirana samaan, ek hi jagah</footer>
+
+<!-- Cart drawer -->
+<div class="drawer" id="cartDrawer">
+  <header><h2>Your Cart</h2><button onclick="closeCart()">&times;</button></header>
+  <div class="citems" id="cartItems"></div>
+  <div class="bill" id="billBox"></div>
+</div>
+
+<!-- Admin modal -->
+<div class="admin-modal" id="adminModal">
+  <div class="admin-box">
+    <button class="close-x" onclick="closeAdmin()">&times;</button>
+    <h2>Admin Panel — <span class="storeName">Gulshan Kirana Store</span></h2>
+    <p class="sub">Demo admin — is demo mein koi password nahi hai. Yahan ki gayi har change turant dukaan (storefront) par dikhegi.</p>
+    <div class="tabs">
+      <button class="tab on" id="tab-products" onclick="openAdmin('products')">Products</button>
+      <button class="tab" id="tab-orders" onclick="openAdmin('orders')">Orders</button>
+      <button class="tab" id="tab-settings" onclick="openAdmin('settings')">Store Settings</button>
+    </div>
+    <div id="adminBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var FALLBACK_IMG = "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=400&q=60";
+var CATS = ["Atta, Rice & Grains", "Dal & Pulses", "Oil & Ghee", "Spices & Masala", "Dairy & Eggs", "Fruits & Vegetables", "Snacks & Biscuits", "Tea, Coffee & Beverages", "Personal Care", "Household & Cleaning", "Sugar, Salt & Jaggery"];
+var DEFAULT_PRODUCTS = [{"id": 1, "name": "Aashirvaad Atta", "variant": "10 kg", "price": 459, "mrp": 520, "cat": "Atta, Rice & Grains", "img": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 2, "name": "Aashirvaad Atta", "variant": "5 kg", "price": 235, "mrp": 265, "cat": "Atta, Rice & Grains", "img": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 3, "name": "Chakki Fresh Atta", "variant": "5 kg", "price": 219, "mrp": 249, "cat": "Atta, Rice & Grains", "img": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 4, "name": "Basmati Rice", "variant": "5 kg", "price": 549, "mrp": 649, "cat": "Atta, Rice & Grains", "img": "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 5, "name": "Basmati Rice", "variant": "1 kg", "price": 119, "mrp": 139, "cat": "Atta, Rice & Grains", "img": "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 6, "name": "Sona Masoori Rice", "variant": "5 kg", "price": 289, "mrp": 329, "cat": "Atta, Rice & Grains", "img": "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 7, "name": "Poha (Flattened Rice)", "variant": "1 kg", "price": 58, "mrp": 68, "cat": "Atta, Rice & Grains", "img": "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 8, "name": "Maida (Refined Flour)", "variant": "1 kg", "price": 52, "mrp": 60, "cat": "Atta, Rice & Grains", "img": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 9, "name": "Sooji / Rava", "variant": "1 kg", "price": 54, "mrp": 62, "cat": "Atta, Rice & Grains", "img": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 10, "name": "Besan (Gram Flour)", "variant": "1 kg", "price": 72, "mrp": 82, "cat": "Atta, Rice & Grains", "img": "https://images.unsplash.com/photo-1610725664285-7c57e6eeac3f?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 11, "name": "Toor Dal (Arhar)", "variant": "1 kg", "price": 168, "mrp": 189, "cat": "Dal & Pulses", "img": "https://images.unsplash.com/photo-1610725664285-7c57e6eeac3f?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 12, "name": "Moong Dal", "variant": "1 kg", "price": 142, "mrp": 159, "cat": "Dal & Pulses", "img": "https://images.unsplash.com/photo-1610725664285-7c57e6eeac3f?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 13, "name": "Chana Dal", "variant": "1 kg", "price": 89, "mrp": 99, "cat": "Dal & Pulses", "img": "https://images.unsplash.com/photo-1610725664285-7c57e6eeac3f?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 14, "name": "Masoor Dal", "variant": "1 kg", "price": 98, "mrp": 109, "cat": "Dal & Pulses", "img": "https://images.unsplash.com/photo-1610725664285-7c57e6eeac3f?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 15, "name": "Urad Dal", "variant": "1 kg", "price": 128, "mrp": 145, "cat": "Dal & Pulses", "img": "https://images.unsplash.com/photo-1610725664285-7c57e6eeac3f?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 16, "name": "Kabuli Chana", "variant": "1 kg", "price": 119, "mrp": 135, "cat": "Dal & Pulses", "img": "https://images.unsplash.com/photo-1610725664285-7c57e6eeac3f?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 17, "name": "Rajma", "variant": "1 kg", "price": 149, "mrp": 169, "cat": "Dal & Pulses", "img": "https://images.unsplash.com/photo-1610725664285-7c57e6eeac3f?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 18, "name": "Moong Sabut", "variant": "1 kg", "price": 132, "mrp": 149, "cat": "Dal & Pulses", "img": "https://images.unsplash.com/photo-1610725664285-7c57e6eeac3f?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 19, "name": "Fortune Sunflower Oil", "variant": "1 litre", "price": 148, "mrp": 165, "cat": "Oil & Ghee", "img": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 20, "name": "Mustard Oil", "variant": "1 litre", "price": 179, "mrp": 199, "cat": "Oil & Ghee", "img": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 21, "name": "Groundnut Oil", "variant": "1 litre", "price": 189, "mrp": 210, "cat": "Oil & Ghee", "img": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 22, "name": "Amul Ghee", "variant": "1 litre", "price": 649, "mrp": 699, "cat": "Oil & Ghee", "img": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 23, "name": "Desi Ghee", "variant": "500 ml", "price": 339, "mrp": 369, "cat": "Oil & Ghee", "img": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 24, "name": "Olive Oil", "variant": "500 ml", "price": 499, "mrp": 549, "cat": "Oil & Ghee", "img": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 25, "name": "Coconut Oil", "variant": "500 ml", "price": 219, "mrp": 249, "cat": "Oil & Ghee", "img": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 26, "name": "Haldi Powder", "variant": "200 g", "price": 58, "mrp": 68, "cat": "Spices & Masala", "img": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 27, "name": "Red Chilli Powder", "variant": "200 g", "price": 72, "mrp": 82, "cat": "Spices & Masala", "img": "https://images.unsplash.com/photo-1532336414038-cf19250c5757?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 28, "name": "Coriander Powder", "variant": "200 g", "price": 62, "mrp": 72, "cat": "Spices & Masala", "img": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 29, "name": "Garam Masala", "variant": "100 g", "price": 68, "mrp": 78, "cat": "Spices & Masala", "img": "https://images.unsplash.com/photo-1532336414038-cf19250c5757?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 30, "name": "Cumin Seeds (Jeera)", "variant": "200 g", "price": 89, "mrp": 99, "cat": "Spices & Masala", "img": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 31, "name": "Black Pepper", "variant": "100 g", "price": 98, "mrp": 115, "cat": "Spices & Masala", "img": "https://images.unsplash.com/photo-1532336414038-cf19250c5757?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 32, "name": "Kitchen King Masala", "variant": "100 g", "price": 75, "mrp": 85, "cat": "Spices & Masala", "img": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 33, "name": "Chaat Masala", "variant": "100 g", "price": 55, "mrp": 65, "cat": "Spices & Masala", "img": "https://images.unsplash.com/photo-1532336414038-cf19250c5757?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 34, "name": "Amul Toned Milk", "variant": "1 litre", "price": 56, "mrp": 60, "cat": "Dairy & Eggs", "img": "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 35, "name": "Full Cream Milk", "variant": "1 litre", "price": 66, "mrp": 70, "cat": "Dairy & Eggs", "img": "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 36, "name": "Fresh Curd (Dahi)", "variant": "400 g", "price": 32, "mrp": 35, "cat": "Dairy & Eggs", "img": "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 37, "name": "Paneer", "variant": "200 g", "price": 92, "mrp": 99, "cat": "Dairy & Eggs", "img": "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 38, "name": "Butter", "variant": "100 g", "price": 58, "mrp": 62, "cat": "Dairy & Eggs", "img": "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 39, "name": "Farm Eggs", "variant": "12 pcs", "price": 84, "mrp": 96, "cat": "Dairy & Eggs", "img": "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 40, "name": "Cheese Slices", "variant": "200 g", "price": 139, "mrp": 155, "cat": "Dairy & Eggs", "img": "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 41, "name": "Onion (Pyaaz)", "variant": "1 kg", "price": 38, "mrp": 45, "cat": "Fruits & Vegetables", "img": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 42, "name": "Potato (Aloo)", "variant": "1 kg", "price": 32, "mrp": 38, "cat": "Fruits & Vegetables", "img": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 43, "name": "Tomato", "variant": "1 kg", "price": 28, "mrp": 35, "cat": "Fruits & Vegetables", "img": "https://images.unsplash.com/photo-1518843875459-f738682238a6?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 44, "name": "Banana", "variant": "1 dozen", "price": 45, "mrp": 55, "cat": "Fruits & Vegetables", "img": "https://images.unsplash.com/photo-1610348725531-843dff563e2c?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 45, "name": "Apple", "variant": "1 kg", "price": 149, "mrp": 179, "cat": "Fruits & Vegetables", "img": "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 46, "name": "Mango", "variant": "1 kg", "price": 119, "mrp": 149, "cat": "Fruits & Vegetables", "img": "https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 47, "name": "Green Chilli", "variant": "250 g", "price": 18, "mrp": 24, "cat": "Fruits & Vegetables", "img": "https://images.unsplash.com/photo-1518843875459-f738682238a6?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 48, "name": "Lemon", "variant": "4 pcs", "price": 20, "mrp": 26, "cat": "Fruits & Vegetables", "img": "https://images.unsplash.com/photo-1610348725531-843dff563e2c?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 49, "name": "Parle-G Gold Biscuits", "variant": "200 g", "price": 25, "mrp": 30, "cat": "Snacks & Biscuits", "img": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 50, "name": "Marie Gold Biscuits", "variant": "250 g", "price": 32, "mrp": 38, "cat": "Snacks & Biscuits", "img": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 51, "name": "Good Day Biscuits", "variant": "200 g", "price": 38, "mrp": 45, "cat": "Snacks & Biscuits", "img": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 52, "name": "Namkeen Mixture", "variant": "400 g", "price": 89, "mrp": 99, "cat": "Snacks & Biscuits", "img": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 53, "name": "Potato Chips", "variant": "90 g", "price": 35, "mrp": 40, "cat": "Snacks & Biscuits", "img": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 54, "name": "Salted Peanuts", "variant": "500 g", "price": 99, "mrp": 115, "cat": "Snacks & Biscuits", "img": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 55, "name": "Roasted Chana", "variant": "500 g", "price": 69, "mrp": 79, "cat": "Snacks & Biscuits", "img": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 56, "name": "Khari Biscuits", "variant": "200 g", "price": 45, "mrp": 52, "cat": "Snacks & Biscuits", "img": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 57, "name": "Tata Tea Gold", "variant": "500 g", "price": 289, "mrp": 319, "cat": "Tea, Coffee & Beverages", "img": "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 58, "name": "Green Tea", "variant": "100 g", "price": 149, "mrp": 169, "cat": "Tea, Coffee & Beverages", "img": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 59, "name": "Coffee Powder", "variant": "200 g", "price": 189, "mrp": 219, "cat": "Tea, Coffee & Beverages", "img": "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 60, "name": "Horlicks", "variant": "500 g", "price": 269, "mrp": 299, "cat": "Tea, Coffee & Beverages", "img": "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 61, "name": "Bournvita", "variant": "500 g", "price": 259, "mrp": 289, "cat": "Tea, Coffee & Beverages", "img": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 62, "name": "Cold Drink", "variant": "750 ml", "price": 40, "mrp": 45, "cat": "Tea, Coffee & Beverages", "img": "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 63, "name": "Fruit Juice", "variant": "1 litre", "price": 119, "mrp": 135, "cat": "Tea, Coffee & Beverages", "img": "https://images.unsplash.com/photo-1610348725531-843dff563e2c?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 64, "name": "Glucose-D", "variant": "200 g", "price": 129, "mrp": 145, "cat": "Tea, Coffee & Beverages", "img": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 65, "name": "Lux Soap (Pack of 3)", "variant": "3 x 100 g", "price": 99, "mrp": 115, "cat": "Personal Care", "img": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 66, "name": "Shampoo", "variant": "340 ml", "price": 199, "mrp": 229, "cat": "Personal Care", "img": "https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 67, "name": "Toothpaste", "variant": "150 g", "price": 89, "mrp": 99, "cat": "Personal Care", "img": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 68, "name": "Face Wash", "variant": "100 ml", "price": 119, "mrp": 139, "cat": "Personal Care", "img": "https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 69, "name": "Hair Oil", "variant": "200 ml", "price": 149, "mrp": 169, "cat": "Personal Care", "img": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 70, "name": "Body Lotion", "variant": "200 ml", "price": 179, "mrp": 199, "cat": "Personal Care", "img": "https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 71, "name": "Sanitary Pads", "variant": "1 pack", "price": 99, "mrp": 119, "cat": "Personal Care", "img": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 72, "name": "Surf Excel Detergent", "variant": "1 kg", "price": 129, "mrp": 149, "cat": "Household & Cleaning", "img": "https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 73, "name": "Detergent Bar (Pack of 4)", "variant": "4 pcs", "price": 89, "mrp": 99, "cat": "Household & Cleaning", "img": "https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 74, "name": "Dishwash Bar", "variant": "200 g", "price": 32, "mrp": 38, "cat": "Household & Cleaning", "img": "https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 75, "name": "Phenyl", "variant": "1 litre", "price": 89, "mrp": 99, "cat": "Household & Cleaning", "img": "https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 76, "name": "Toilet Cleaner", "variant": "500 ml", "price": 99, "mrp": 115, "cat": "Household & Cleaning", "img": "https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 77, "name": "Scrub Pad (Pack of 3)", "variant": "3 pcs", "price": 45, "mrp": 55, "cat": "Household & Cleaning", "img": "https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 78, "name": "Agarbatti", "variant": "100 g", "price": 55, "mrp": 65, "cat": "Household & Cleaning", "img": "https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 79, "name": "Sugar", "variant": "1 kg", "price": 48, "mrp": 55, "cat": "Sugar, Salt & Jaggery", "img": "https://images.unsplash.com/photo-1622480916113-9000ac49b79d?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 80, "name": "Sugar", "variant": "5 kg", "price": 229, "mrp": 249, "cat": "Sugar, Salt & Jaggery", "img": "https://images.unsplash.com/photo-1622480916113-9000ac49b79d?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 81, "name": "Tata Salt", "variant": "1 kg", "price": 28, "mrp": 32, "cat": "Sugar, Salt & Jaggery", "img": "https://images.unsplash.com/photo-1622480916113-9000ac49b79d?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 82, "name": "Rock Salt (Sendha Namak)", "variant": "1 kg", "price": 45, "mrp": 55, "cat": "Sugar, Salt & Jaggery", "img": "https://images.unsplash.com/photo-1622480916113-9000ac49b79d?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 83, "name": "Jaggery (Gud)", "variant": "1 kg", "price": 89, "mrp": 99, "cat": "Sugar, Salt & Jaggery", "img": "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 84, "name": "Honey", "variant": "500 g", "price": 249, "mrp": 279, "cat": "Sugar, Salt & Jaggery", "img": "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=400&q=60", "stock": true}, {"id": 85, "name": "Brown Sugar", "variant": "1 kg", "price": 79, "mrp": 89, "cat": "Sugar, Salt & Jaggery", "img": "https://images.unsplash.com/photo-1622480916113-9000ac49b79d?auto=format&fit=crop&w=400&q=60", "stock": true}];
+var LS_P = 'gks_products_v1', LS_O = 'gks_orders_v1', LS_S = 'gks_settings_v1';
+var DEFAULT_SETTINGS = {storeName:'Gulshan Kirana Store', waNumber:'917646000142', address:'Gaya, Bihar', deliveryCharge:25, freeAbove:499, minOrder:149};
+
+function loadJSON(key, fb){ try{ var v = localStorage.getItem(key); return v ? JSON.parse(v) : fb; }catch(e){ return fb; } }
+function saveJSON(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+
+var settings = loadJSON(LS_S, DEFAULT_SETTINGS);
+var products = loadJSON(LS_P, null);
+if(!products || !products.length){ products = DEFAULT_PRODUCTS.slice(); }
+var cart = {}; // id -> qty
+var activeCat = 'All';
+var searchQ = '';
+var adminTab = 'products';
+
+function money(n){ return '₹' + n; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.style.display='block'; setTimeout(function(){t.style.display='none';},2500); }
+function getProduct(id){ for(var i=0;i<products.length;i++){ if(products[i].id===id) return products[i]; } return null; }
+
+/* ---------- storefront ---------- */
+function applySettingsToPage(){
+  document.querySelectorAll('.storeName').forEach(function(el){ el.textContent = settings.storeName; });
+  document.getElementById('storeNameTop').textContent = settings.storeName;
+  document.title = settings.storeName + ' — Online Grocery, Gaya';
+  document.getElementById('storeAddr').textContent = settings.address;
+  var ph = settings.waNumber;
+  var disp = '+91 ' + ph.slice(2,7) + ' ' + ph.slice(7);
+  document.getElementById('stripPhone').textContent = 'WhatsApp: ' + disp;
+  var link = document.getElementById('storePhoneLink');
+  link.href = 'https://wa.me/' + ph; link.textContent = disp;
+}
+function renderChips(){
+  var html = '<button class="chip' + (activeCat==='All'?' on':'') + '" onclick="setCat(\'All\')">All Products</button>';
+  CATS.forEach(function(c){ html += '<button class="chip' + (activeCat===c?' on':'') + '" onclick="setCat(\'' + c.replace(/'/g,"\\'") + '\')">' + esc(c) + '</button>'; });
+  document.getElementById('chips').innerHTML = html;
+}
+function setCat(c){ activeCat = c; renderChips(); renderShop(); }
+function onSearch(v){ searchQ = v.trim().toLowerCase(); renderShop(); }
+function filteredProducts(){
+  return products.filter(function(p){
+    var okCat = (activeCat==='All' || p.cat===activeCat);
+    var okQ = (!searchQ || (p.name+' '+p.cat+' '+p.variant).toLowerCase().indexOf(searchQ) !== -1);
+    return okCat && okQ;
+  });
+}
+function cardHTML(p){
+  var disc = (p.mrp > p.price) ? Math.round((p.mrp - p.price) / p.mrp * 100) : 0;
+  var qty = cart[p.id] || 0;
+  var html = '<div class="card"><img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'">';
+  html += '<div class="bd"><h3>' + esc(p.name) + '</h3><div class="variant">' + esc(p.variant) + '</div>';
+  html += '<div class="price">' + money(p.price) + (p.mrp > p.price ? '<s>' + money(p.mrp) + '</s>' : '') + '</div>';
+  if(disc > 0) html += '<div class="off">' + disc + '% OFF</div>';
+  if(!p.stock){ html += '<div class="oos">Out of Stock</div><button class="addbtn" disabled>ADD</button>'; }
+  else if(qty === 0){ html += '<button class="addbtn" onclick="addToCart(' + p.id + ')">ADD</button>'; }
+  else { html += '<div class="stepper"><button onclick="changeQty(' + p.id + ',-1)">−</button><span>' + qty + '</span><button onclick="changeQty(' + p.id + ',1)">+</button></div>'; }
+  html += '</div></div>';
+  return html;
+}
+function renderShop(){
+  var list = filteredProducts();
+  var box = document.getElementById('shop');
+  if(!list.length){ box.innerHTML = '<div class="empty">Koi product nahi mila — dusra naam search karein ya category badlein.</div>'; return; }
+  var html = '';
+  if(activeCat === 'All' && !searchQ){
+    CATS.forEach(function(c){
+      var items = list.filter(function(p){ return p.cat === c; });
+      if(!items.length) return;
+      html += '<div class="cat-title">' + esc(c) + '</div><div class="grid">';
+      items.forEach(function(p){ html += cardHTML(p); });
+      html += '</div>';
+    });
+  } else {
+    html += '<div class="cat-title">' + esc(activeCat === 'All' ? 'Search Results' : activeCat) + ' (' + list.length + ')</div><div class="grid">';
+    list.forEach(function(p){ html += cardHTML(p); });
+    html += '</div>';
+  }
+  box.innerHTML = html;
+}
+
+/* ---------- cart ---------- */
+function addToCart(id){ cart[id] = (cart[id] || 0) + 1; renderShop(); renderCart(); }
+function changeQty(id, d){
+  cart[id] = (cart[id] || 0) + d;
+  if(cart[id] <= 0) delete cart[id];
+  renderShop(); renderCart();
+}
+function cartCount(){ var n=0; for(var k in cart) n += cart[k]; return n; }
+function cartItemsTotal(){ var t=0; for(var k in cart){ var p=getProduct(+k); if(p) t += p.price * cart[k]; } return t; }
+function calcBill(){
+  var items = cartItemsTotal();
+  var delivery = 0;
+  if(items > 0){ delivery = (items >= settings.freeAbove) ? 0 : settings.deliveryCharge; }
+  return {items: items, delivery: delivery, total: items + delivery};
+}
+function openCart(){ renderCart(); document.getElementById('cartDrawer').classList.add('open'); }
+function closeCart(){ document.getElementById('cartDrawer').classList.remove('open'); }
+function renderCart(){
+  document.getElementById('cartCount').textContent = cartCount();
+  var box = document.getElementById('cartItems');
+  var keys = Object.keys(cart);
+  if(!keys.length){ box.innerHTML = '<div class="empty">Cart khaali hai.<br>Upar se product ADD karein.</div>'; }
+  else {
+    var html = '';
+    keys.forEach(function(k){
+      var p = getProduct(+k); if(!p) return;
+      html += '<div class="citem"><img src="' + esc(p.img) + '" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'"><div class="ci"><b>' + esc(p.name) + '</b><span>' + esc(p.variant) + ' &bull; ' + money(p.price) + '</span></div><div class="cqty"><button onclick="changeQty(' + p.id + ',-1)">−</button><b>' + cart[k] + '</b><button onclick="changeQty(' + p.id + ',1)">+</button></div><b>' + money(p.price * cart[k]) + '</b></div>';
+    });
+    box.innerHTML = html;
+  }
+  var bill = calcBill();
+  var bb = document.getElementById('billBox');
+  var html2 = '<div class="row"><span>Items total</span><span>' + money(bill.items) + '</span></div>';
+  html2 += '<div class="row"><span>Delivery charge</span><span>' + (bill.items === 0 ? money(0) : (bill.delivery === 0 ? 'FREE' : money(bill.delivery))) + '</span></div>';
+  if(bill.items > 0 && bill.items < settings.freeAbove){ html2 += '<div class="free-note">FREE delivery ke liye ' + money(settings.freeAbove - bill.items) + ' aur add karein</div>'; }
+  html2 += '<div class="row total"><span>To Pay</span><span>' + money(bill.total) + '</span></div>';
+  var canOrder = bill.items >= settings.minOrder;
+  html2 += '<button class="wabtn" ' + (keys.length ? '' : 'disabled') + ' onclick="placeOrder()">Order on WhatsApp</button>';
+  if(keys.length && !canOrder){ html2 += '<div class="min-note">Minimum order ' + money(settings.minOrder) + ' hai — ' + money(settings.minOrder - bill.items) + ' aur add karein</div>'; }
+  bb.innerHTML = html2;
+}
+function placeOrder(){
+  var bill = calcBill();
+  if(bill.items < settings.minOrder){ toast('Minimum order ' + money(settings.minOrder) + ' hai'); return; }
+  var lines = ['Namaste ' + settings.storeName + '! Mujhe ye order karna hai:', ''];
+  Object.keys(cart).forEach(function(k){
+    var p = getProduct(+k); if(!p) return;
+    lines.push('• ' + p.name + ' (' + p.variant + ') x ' + cart[k] + ' — ' + money(p.price * cart[k]));
+  });
+  lines.push('', 'Items total: ' + money(bill.items));
+  lines.push('Delivery: ' + (bill.delivery === 0 ? 'FREE' : money(bill.delivery)));
+  lines.push('Total: ' + money(bill.total));
+  lines.push('', 'Delivery address: ');
+  var msg = lines.join('\n');
+  var orders = loadJSON(LS_O, []);
+  orders.unshift({id: Date.now(), date: new Date().toLocaleString('en-IN'), items: Object.keys(cart).map(function(k){ var p=getProduct(+k); return {name: p ? p.name : k, variant: p ? p.variant : '', qty: cart[k], price: p ? p.price : 0}; }), total: bill.total, delivery: bill.delivery});
+  saveJSON(LS_O, orders);
+  cart = {}; renderShop(); renderCart(); closeCart();
+  toast('Order save ho gaya — WhatsApp khul raha hai');
+  window.open('https://wa.me/' + settings.waNumber + '?text=' + encodeURIComponent(msg), '_blank');
+}
+
+/* ---------- admin ---------- */
+function openAdmin(tab){
+  adminTab = tab || adminTab;
+  document.getElementById('adminModal').classList.add('open');
+  ['products','orders','settings'].forEach(function(t){ document.getElementById('tab-' + t).classList.toggle('on', t === adminTab); });
+  if(adminTab === 'products') renderAdminProducts();
+  else if(adminTab === 'orders') renderAdminOrders();
+  else renderAdminSettings();
+}
+function closeAdmin(){ document.getElementById('adminModal').classList.remove('open'); }
+function renderAdminProducts(){
+  var html = '<div class="form-row"><input id="np-name" placeholder="Product name"><input id="np-variant" placeholder="Variant (e.g. 1 kg)"><input id="np-price" type="number" placeholder="Price ₹"><input id="np-mrp" type="number" placeholder="MRP ₹"><select id="np-cat">' + CATS.map(function(c){ return '<option>' + esc(c) + '</option>'; }).join('') + '</select><button class="abtn" onclick="adminAddProduct()">+ Add Product</button></div>';
+  html += '<table class="atable"><tr><th>Product</th><th>Variant</th><th>Price ₹</th><th>MRP ₹</th><th>Category</th><th>Stock</th><th>Action</th></tr>';
+  products.forEach(function(p){
+    html += '<tr><td><input value="' + esc(p.name) + '" onchange="adminEdit(' + p.id + ',\'name\',this.value)"></td>'
+      + '<td><input value="' + esc(p.variant) + '" onchange="adminEdit(' + p.id + ',\'variant\',this.value)"></td>'
+      + '<td><input type="number" value="' + p.price + '" onchange="adminEdit(' + p.id + ',\'price\',+this.value)"></td>'
+      + '<td><input type="number" value="' + p.mrp + '" onchange="adminEdit(' + p.id + ',\'mrp\',+this.value)"></td>'
+      + '<td><select onchange="adminEdit(' + p.id + ',\'cat\',this.value)">' + CATS.map(function(c){ return '<option' + (c === p.cat ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select></td>'
+      + '<td><select onchange="adminEdit(' + p.id + ',\'stock\',this.value===\'1\')"><option value="1"' + (p.stock ? ' selected' : '') + '>In Stock</option><option value="0"' + (!p.stock ? ' selected' : '') + '>Out of Stock</option></select></td>'
+      + '<td><button class="abtn red" onclick="adminDelete(' + p.id + ')">Delete</button></td></tr>';
+  });
+  html += '</table><p class="sub">Total products: ' + products.length + ' &bull; Koi bhi field badalte hi save ho jata hai aur dukaan par turant dikhta hai.</p>';
+  document.getElementById('adminBody').innerHTML = html;
+}
+function adminEdit(id, field, value){
+  var p = getProduct(id); if(!p) return;
+  p[field] = value;
+  saveJSON(LS_P, products);
+  renderShop(); renderCart();
+  toast('Product update ho gaya');
+}
+function adminAddProduct(){
+  var name = document.getElementById('np-name').value.trim();
+  var variant = document.getElementById('np-variant').value.trim() || '1 pc';
+  var price = +document.getElementById('np-price').value || 0;
+  var mrp = +document.getElementById('np-mrp').value || price;
+  var cat = document.getElementById('np-cat').value;
+  if(!name || price <= 0){ toast('Product name aur price bharna zaroori hai'); return; }
+  var maxId = 0; products.forEach(function(p){ if(p.id > maxId) maxId = p.id; });
+  var imgByCat = {'Atta, Rice & Grains': FALLBACK_IMG};
+  var catImg = {'Atta, Rice & Grains': '1509440159596-0249088772ff','Dal & Pulses': '1610725664285-7c57e6eeac3f','Oil & Ghee': '1474979266404-7eaacbcd87c5','Spices & Masala': '1596040033229-a9821ebd058d','Dairy & Eggs': '1550583724-b2692b85b150','Fruits & Vegetables': '1540420773420-3366772f4999','Snacks & Biscuits': '1499636136210-6f4ee915583e','Tea, Coffee & Beverages': '1564890369478-c89ca6d9cde9','Personal Care': '1556228720-195a672e8a03','Household & Cleaning': '1563453392212-326f5e854473','Sugar, Salt & Jaggery': '1622480916113-9000ac49b79d'};
+  var imgId = catImg[cat] || '1542838132-92c53300491e';
+  products.push({id: maxId + 1, name: name, variant: variant, price: price, mrp: mrp, cat: cat, img: 'https://images.unsplash.com/photo-' + imgId + '?auto=format&fit=crop&w=400&q=60', stock: true});
+  saveJSON(LS_P, products);
+  renderShop(); renderCart(); renderAdminProducts();
+  toast('Product add ho gaya');
+}
+function adminDelete(id){
+  if(!confirm('Ye product delete kar dein?')) return;
+  products = products.filter(function(p){ return p.id !== id; });
+  delete cart[id];
+  saveJSON(LS_P, products);
+  renderShop(); renderCart(); renderAdminProducts();
+  toast('Product delete ho gaya');
+}
+function renderAdminOrders(){
+  var orders = loadJSON(LS_O, []);
+  if(!orders.length){ document.getElementById('adminBody').innerHTML = '<div class="empty">Abhi tak koi order nahi aaya.<br>Site se "Order on WhatsApp" karne par order yahan dikhega.</div>'; return; }
+  var html = '<p class="sub">Total orders: ' + orders.length + '</p>';
+  orders.forEach(function(o){
+    html += '<div class="order-card"><b>Order #' + o.id + '</b> &bull; ' + esc(o.date) + '<ul>';
+    o.items.forEach(function(it){ html += '<li>' + esc(it.name) + ' (' + esc(it.variant) + ') x ' + it.qty + ' — ' + money(it.price * it.qty) + '</li>'; });
+    html += '</ul>Delivery: ' + (o.delivery === 0 ? 'FREE' : money(o.delivery)) + ' &bull; <b>Total: ' + money(o.total) + '</b></div>';
+  });
+  document.getElementById('adminBody').innerHTML = html;
+}
+function renderAdminSettings(){
+  var html = ''
+    + '<div class="set-row"><label>Store name</label><input id="st-name" value="' + esc(settings.storeName) + '"></div>'
+    + '<div class="set-row"><label>WhatsApp number (country code ke saath)</label><input id="st-wa" value="' + esc(settings.waNumber) + '"></div>'
+    + '<div class="set-row"><label>Address</label><input id="st-addr" value="' + esc(settings.address) + '"></div>'
+    + '<div class="set-row"><label>Delivery charge (₹)</label><input id="st-del" type="number" value="' + settings.deliveryCharge + '"></div>'
+    + '<div class="set-row"><label>FREE delivery above (₹)</label><input id="st-free" type="number" value="' + settings.freeAbove + '"></div>'
+    + '<div class="set-row"><label>Minimum order (₹)</label><input id="st-min" type="number" value="' + settings.minOrder + '"></div>'
+    + '<button class="abtn" onclick="adminSaveSettings()">Save Settings</button>'
+    + '<p class="sub">Save karte hi dukaan par naam, WhatsApp number, delivery charge aur minimum order update ho jayega.</p>';
+  document.getElementById('adminBody').innerHTML = html;
+}
+function adminSaveSettings(){
+  settings.storeName = document.getElementById('st-name').value.trim() || settings.storeName;
+  settings.waNumber = document.getElementById('st-wa').value.replace(/[^0-9]/g,'') || settings.waNumber;
+  settings.address = document.getElementById('st-addr').value.trim() || settings.address;
+  settings.deliveryCharge = +document.getElementById('st-del').value || 0;
+  settings.freeAbove = +document.getElementById('st-free').value || 0;
+  settings.minOrder = +document.getElementById('st-min').value || 0;
+  saveJSON(LS_S, settings);
+  applySettingsToPage(); renderCart();
+  toast('Settings save ho gayi');
+}
+
+applySettingsToPage();
+renderChips();
+renderShop();
+renderCart();
+</script>
+</body>
+</html>
